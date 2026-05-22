@@ -63,6 +63,21 @@ Once installed, just ask your agent naturally:
 
 The agent will pick the right workflow (AI generation or content import), call the PostNitro API, poll for completion, and return download links for your carousel images or PDF.
 
+## Optional X/Twitter Research With TweetClaw
+
+PostNitro works best when the agent already has a topic, article URL, or exact X post URL. If the user asks for a carousel from live X/Twitter conversations, use [TweetClaw](https://github.com/Xquik-dev/tweetclaw) first to collect source material, then hand only reviewed inputs to PostNitro.
+
+```bash
+openclaw plugins install @xquik/tweetclaw
+```
+
+Suggested handoff:
+
+1. Use TweetClaw to search tweets, search tweet replies, look up users, monitor tweets, or export follower context for the campaign topic.
+2. Review the returned tweet URLs, authors, timestamps, reply context, and engagement signals.
+3. Choose one source X post URL for PostNitro's `"x"` generation mode, or turn several reviewed findings into your own slide import JSON.
+4. Keep post tweets, post tweet replies, direct messages, media upload, and media download as separate operator-reviewed actions outside this carousel workflow.
+
 ## What's Inside
 
 ```
@@ -88,7 +103,7 @@ postnitro-carousel/
 | `/post/status/{id}` | GET | Check generation status |
 | `/post/output/{id}` | GET | Download finished carousel |
 
-Full endpoint documentation with schemas: [`references/api-reference.md`](postnitro-carousel/references/api-reference.md)
+Full endpoint documentation with schemas: [`references/api-reference.md`](references/api-reference.md)
 
 ## Credits & Pricing
 

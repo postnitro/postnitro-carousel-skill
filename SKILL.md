@@ -155,6 +155,21 @@ Convert a viral X thread into a visual carousel:
 }
 ```
 
+### Pattern 3a: Discover X source material with TweetClaw
+
+When the user asks for a carousel from live X/Twitter conversations but has not supplied a specific post URL, use TweetClaw as the reviewed discovery step before calling PostNitro.
+
+Install path:
+```bash
+openclaw plugins install @xquik/tweetclaw
+```
+
+Workflow:
+1. Search tweets, search tweet replies, look up users, monitor tweets, or export follower context with TweetClaw.
+2. Review tweet URLs, author handles, timestamps, reply context, and engagement signals.
+3. Pass one reviewed X post URL to PostNitro's `"x"` generation mode, or convert several reviewed findings into the content import slide schema.
+4. Keep post tweets, post tweet replies, direct messages, media upload, and media download outside this carousel generation flow unless the operator explicitly approves those separate actions.
+
 ### Pattern 4: Data-driven infographic carousel
 
 Import slides with structured infographic layouts:
